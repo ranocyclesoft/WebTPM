@@ -14,20 +14,26 @@
                     <div class="card-header">
                         <div class="row">
                             <div class="col-12 col-md-2">
-                                <label>Date from</label><asp:TextBox ID="txtDateFrom" runat="server" CssClass="form-control" TextMode="Date" /></div>
+                                <label>Date from</label><asp:TextBox ID="txtDateFrom" runat="server" CssClass="form-control" TextMode="Date" />
+                            </div>
                             <div class="col-12 col-md-2">
-                                <label>Date to</label><asp:TextBox ID="txtDateTo" runat="server" CssClass="form-control" TextMode="Date" /></div>
+                                <label>Date to</label><asp:TextBox ID="txtDateTo" runat="server" CssClass="form-control" TextMode="Date" />
+                            </div>
                             <div class="col-12 col-md-3">
-                                <label>Voucher / Invoice / Customer</label><asp:TextBox ID="txtSearch" runat="server" CssClass="form-control" /></div>
+                                <label>Voucher / Invoice / Customer</label><asp:TextBox ID="txtSearch" runat="server" CssClass="form-control" />
+                            </div>
                             <div class="col-6 col-md-2 d-flex align-items-end mt-2 mt-md-0">
-                                <asp:Button ID="btnSearch" runat="server" Text="Search" CssClass="btn btn-primary btn-block text-nowrap" /></div>
+                                <asp:Button ID="btnSearch" runat="server" Text="Search" CssClass="btn btn-primary btn-block text-nowrap" />
+                            </div>
                             <div class="col-6 col-md-3 d-flex align-items-end mt-2 mt-md-0">
-                                <asp:HyperLink ID="btnNew" runat="server" NavigateUrl="payment_emkl_new.aspx" CssClass="btn btn-success btn-block text-nowrap" Text="New Payment" /></div>
+                                <asp:HyperLink ID="btnNew" runat="server" NavigateUrl="payment_emkl_new.aspx" CssClass="btn btn-success btn-block text-nowrap" Text="New Payment" />
+                            </div>
                         </div>
                     </div>
                     <div class="card-body table-responsive">
                         <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="alert alert-warning">
-                            <asp:Label ID="lblMessage" runat="server" /></asp:Panel>
+                            <asp:Label ID="lblMessage" runat="server" />
+                        </asp:Panel>
                         <asp:Repeater ID="rptData" runat="server">
                             <HeaderTemplate>
                                 <table id="paymentEmklTable" class="table table-bordered table-striped">
