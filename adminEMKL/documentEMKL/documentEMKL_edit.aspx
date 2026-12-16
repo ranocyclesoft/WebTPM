@@ -2449,9 +2449,7 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="UploadEIR">Upload EIR</label><br />
-                                    <br />
-                                    <asp:FileUpload ID="FileUploadEIR" runat="server" CssClass="button-label" />
+                                    <label for="UploadEIR">File EIR</label><br /> 
                                     <span>
                                         <asp:HyperLink ID="lnkViewFileEIR" runat="server" Target="_blank" Text="View Current File" Visible="false" /></span>
                                 </div>
@@ -2612,9 +2610,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD1" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calcUSDSummary1();"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP1" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP1" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD1" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD1" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">2</td>
@@ -2632,9 +2630,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD2" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calcUSDSummary2();"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP2" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP2" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD2" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD2" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">3</td>
@@ -2651,9 +2649,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD3" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary3();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP3" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP3" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD3" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD3" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">4</td>
@@ -2670,9 +2668,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD4" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary4();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP4" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP4" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD4" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD4" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">5</td>
@@ -2689,9 +2687,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD5" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary5();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP5" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP5" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD5" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD5" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">6</td>
@@ -2708,9 +2706,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD6" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary6();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP6" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP6" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD6" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD6" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">7</td>
@@ -2726,9 +2724,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD7" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary7();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP7" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP7" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD7" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD7" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">8</td>
@@ -2744,9 +2742,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD8" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary8();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP8" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP8" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD8" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD8" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">9</td>
@@ -2762,9 +2760,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD9" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary9();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP9" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP9" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD9" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD9" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">10</td>
@@ -2781,9 +2779,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD10" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary10();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP10" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP10" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD10" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD10" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">11</td>
@@ -2800,9 +2798,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD11" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary11();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP11" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP11" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD11" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD11" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">12</td>
@@ -2819,9 +2817,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD12" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary12();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP12" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP12" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD12" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD12" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">13</td>
@@ -2838,9 +2836,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD13" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary13();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP13" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP13" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD13" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD13" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">14</td>
@@ -2857,9 +2855,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD14" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary14();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP14" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP14" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD14" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD14" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">15</td>
@@ -2876,9 +2874,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD15" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary15();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP15" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP15" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD15" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD15" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">16</td>
@@ -2895,9 +2893,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD16" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary16();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP16" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP16" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD16" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD16" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">17</td>
@@ -2914,9 +2912,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD17" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary17();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP17" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP17" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD17" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD17" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">18</td>
@@ -2933,9 +2931,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD18" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary18();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP18" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP18" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD18" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD18" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">19</td>
@@ -2953,9 +2951,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD19" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary19();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP19" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP19" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD19" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD19" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">20</td>
@@ -2972,9 +2970,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD20" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary20();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP20" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP20" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD20" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD20" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">21</td>
@@ -2991,9 +2989,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD21" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary21();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="21"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP21" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP21" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD21" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD21" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">22</td>
@@ -3010,9 +3008,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD22" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary22();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="22"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP22" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP22" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD22" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD22" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">23</td>
@@ -3029,9 +3027,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD23" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary23();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="23"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP23" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP23" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD23" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD23" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">24</td>
@@ -3048,9 +3046,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD24" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary24();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="24"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP24" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP24" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD24" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD24" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">25</td>
@@ -3082,9 +3080,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD25" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary25();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="25"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP25" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP25" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD25" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD25" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">26</td>
@@ -3116,9 +3114,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD26" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary26();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="26"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP26" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP26" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD26" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD26" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">27</td>
@@ -3149,9 +3147,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD27" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary27();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="27"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP27" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP27" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD27" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD27" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">28</td>
@@ -3182,9 +3180,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD28" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary28();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="28"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP28" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP28" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD28" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD28" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">29</td>
@@ -3215,9 +3213,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD29" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary29();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="29"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP29" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP29" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD29" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD29" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">30</td>
@@ -3248,9 +3246,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD30" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary30();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="30"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP30" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP30" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD30" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD30" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">31</td>
@@ -3281,9 +3279,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD31" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary31();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="31"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP31" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP31" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD31" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD31" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">32</td>
@@ -3314,9 +3312,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD32" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary32();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="32"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP32" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP32" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD32" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD32" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">33</td>
@@ -3347,9 +3345,9 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD33" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary33();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="33"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP33" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP33" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD33" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD33" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">34</td>
@@ -3380,30 +3378,30 @@
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceUSD34" runat="server" CssClass="form-control text-right" oninput="calcUSDSummary34();" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="34"></asp:TextBox></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeRP34" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeRP34" runat="server" CssClass="text-right"></asp:Label></td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSD34" runat="server"></asp:Label></td>
+                                                <asp:Label ID="lblIncomeUSD34" runat="server" CssClass="text-right"></asp:Label></td>
                                         </tr>
                                         <tr class="text-right">
                                             <td></td>
                                             <td><strong>Total Keseluruhan:</strong></td>
                                             <td>
-                                                <asp:Label ID="lblHPIRPTotal" runat="server" />
+                                                <asp:Label ID="lblHPIRPTotal" runat="server" CssClass="text-right" />
                                             </td>
                                             <td>
-                                                <asp:Label ID="lblHPIUSDTotal" runat="server" />
+                                                <asp:Label ID="lblHPIUSDTotal" runat="server" CssClass="text-right" />
                                             </td>
                                             <td>
-                                                <asp:Label ID="lblInvoiceIDRTotal" runat="server" />
+                                                <asp:Label ID="lblInvoiceIDRTotal" runat="server" CssClass="text-right" />
                                             </td>
                                             <td>
-                                                <asp:Label ID="lblInvoiceUSDTotal" runat="server" />
+                                                <asp:Label ID="lblInvoiceUSDTotal" runat="server" CssClass="text-right" />
                                             </td>
                                             <td>
-                                                <asp:Label ID="lblIncomeIDRTotal" runat="server" />
+                                                <asp:Label ID="lblIncomeIDRTotal" runat="server"  CssClass="text-right"/>
                                             </td>
                                             <td>
-                                                <asp:Label ID="lblIncomeUSDTotal" runat="server" />
+                                                <asp:Label ID="lblIncomeUSDTotal" runat="server" CssClass="text-right" />
                                             </td>
                                         </tr>
                                     </tbody>

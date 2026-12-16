@@ -476,6 +476,17 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="FileUploadEIR">Upload File EIR</label>
+                                    <br />
+                                    <asp:FileUpload ID="FileUploadEIR" runat="server" CssClass="button-label" />
+                                    <span>
+                                        <asp:HyperLink ID="lnkViewFileEIR" runat="server" Target="_blank" Text="View Current File" Visible="false" /></span>
+                                </div>
+                            </div>
+                        </div>
                         <!-- /.row -->
                         <div class="card-header">
                             <h3 class="card-title">Order Details</h3>

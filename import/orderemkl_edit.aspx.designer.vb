@@ -356,6 +356,24 @@ Partial Public Class orderemkl_edit
     Protected WithEvents lnkViewFileTILA As Global.System.Web.UI.WebControls.HyperLink
 
     '''<summary>
+    '''FileUploadEIR control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents FileUploadEIR As Global.System.Web.UI.WebControls.FileUpload
+
+    '''<summary>
+    '''lnkViewFileEIR control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents lnkViewFileEIR As Global.System.Web.UI.WebControls.HyperLink
+
+    '''<summary>
     '''UpdatePanelMessage control.
     '''</summary>
     '''<remarks>

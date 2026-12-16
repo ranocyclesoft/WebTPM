@@ -135,6 +135,11 @@
     <Content Include="adminEMKL\documentEMKL\documentEMKL_view.aspx" />
     <Content Include="adminEMKL\invoice_emkl\invoice_emkl_print.aspx" />
     <Content Include="adminEMKL\invoice_emkl\invoice_emkl_view.aspx" />
+    <Content Include="adminEMKL\payment_emkl\payment_emkl_new.aspx" />
+    <Content Include="adminEMKL\payment_emkl\payment_emkl_report.aspx" />
+    <Content Include="adminEMKL\payment_emkl\payment_emkl_view.aspx" />
+    <Content Include="adminEMKL\receipt_emkl\receipt_emkl_new.aspx" />
+    <Content Include="adminEMKL\receipt_emkl\receipt_emkl_view.aspx" />
     <Content Include="admintrucking\cashadvance\cashadvance_edit.aspx" />
     <Content Include="admintrucking\cashadvance\cashadvance_new.aspx" />
     <Content Include="admintrucking\cashadvance\cashadvance_view.aspx" />
@@ -2288,6 +2293,41 @@
     </Compile>
     <Compile Include="adminEMKL\invoice_emkl\invoice_emkl_view.aspx.vb">
       <DependentUpon>invoice_emkl_view.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="adminEMKL\payment_emkl\payment_emkl_new.aspx.designer.vb">
+      <DependentUpon>payment_emkl_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="adminEMKL\payment_emkl\payment_emkl_new.aspx.vb">
+      <DependentUpon>payment_emkl_new.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="adminEMKL\payment_emkl\payment_emkl_report.aspx.designer.vb">
+      <DependentUpon>payment_emkl_report.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="adminEMKL\payment_emkl\payment_emkl_report.aspx.vb">
+      <DependentUpon>payment_emkl_report.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="adminEMKL\payment_emkl\payment_emkl_view.aspx.designer.vb">
+      <DependentUpon>payment_emkl_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="adminEMKL\payment_emkl\payment_emkl_view.aspx.vb">
+      <DependentUpon>payment_emkl_view.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="adminEMKL\receipt_emkl\receipt_emkl_new.aspx.designer.vb">
+      <DependentUpon>receipt_emkl_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="adminEMKL\receipt_emkl\receipt_emkl_new.aspx.vb">
+      <DependentUpon>receipt_emkl_new.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="adminEMKL\receipt_emkl\receipt_emkl_view.aspx.designer.vb">
+      <DependentUpon>receipt_emkl_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="adminEMKL\receipt_emkl\receipt_emkl_view.aspx.vb">
+      <DependentUpon>receipt_emkl_view.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="admintrucking\cashadvance\cashadvance_edit.aspx.designer.vb">

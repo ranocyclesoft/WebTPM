@@ -103,12 +103,12 @@ Public Class documentEMKL_edit
                                     Else
                                         chbName1.Checked = False
                                     End If
-                                    txtHPIRP1.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD1.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP1.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD1.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP1.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD1.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP1.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD1.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP1.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD1.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP1.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD1.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "2" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -117,12 +117,12 @@ Public Class documentEMKL_edit
                                         chbName2.Checked = False
                                     End If
                                     txtDescription2.Text = rows(4).ToString
-                                    txtHPIRP2.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD2.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP2.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD2.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP2.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD2.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP2.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD2.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP2.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD2.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP2.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD2.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "3" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -130,12 +130,12 @@ Public Class documentEMKL_edit
                                     Else
                                         chbName3.Checked = False
                                     End If
-                                    txtHPIRP3.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD3.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP3.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD3.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP3.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD3.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP3.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD3.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP3.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD3.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP3.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD3.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "4" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -143,12 +143,12 @@ Public Class documentEMKL_edit
                                     Else
                                         chbName4.Checked = False
                                     End If
-                                    txtHPIRP4.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD4.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP4.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD4.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP4.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD4.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP4.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD4.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP4.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD4.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP4.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD4.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "5" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -156,12 +156,12 @@ Public Class documentEMKL_edit
                                     Else
                                         chbName5.Checked = False
                                     End If
-                                    txtHPIRP5.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD5.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP5.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD5.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP5.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD5.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP5.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD5.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP5.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD5.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP5.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD5.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "6" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -169,12 +169,12 @@ Public Class documentEMKL_edit
                                     Else
                                         chbName6.Checked = False
                                     End If
-                                    txtHPIRP6.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD6.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP6.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD6.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP6.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD6.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP6.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD6.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP6.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD6.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP6.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD6.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "7" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -182,12 +182,12 @@ Public Class documentEMKL_edit
                                     Else
                                         chbName7.Checked = False
                                     End If
-                                    txtHPIRP7.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD7.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP7.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD7.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP7.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD7.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP7.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD7.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP7.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD7.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP7.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD7.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "8" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -195,12 +195,12 @@ Public Class documentEMKL_edit
                                     Else
                                         chbName8.Checked = False
                                     End If
-                                    txtHPIRP8.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD8.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP8.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD8.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP8.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD8.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP8.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD8.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP8.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD8.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP8.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD8.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "9" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -208,12 +208,12 @@ Public Class documentEMKL_edit
                                     Else
                                         chbName9.Checked = False
                                     End If
-                                    txtHPIRP9.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD9.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP9.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD9.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP9.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD9.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP9.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD9.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP9.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD9.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP9.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD9.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "10" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -222,12 +222,12 @@ Public Class documentEMKL_edit
                                         chbName10.Checked = False
                                     End If
                                     txtDescription10.Text = rows(4).ToString
-                                    txtHPIRP10.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD10.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP10.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD10.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP10.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD10.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP10.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD10.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP10.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD10.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP10.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD10.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "11" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -235,12 +235,12 @@ Public Class documentEMKL_edit
                                     Else
                                         chbName11.Checked = False
                                     End If
-                                    txtHPIRP11.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD11.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP11.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD11.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP11.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD11.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP11.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD11.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP11.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD11.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP11.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD11.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "12" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -248,12 +248,12 @@ Public Class documentEMKL_edit
                                     Else
                                         chbName12.Checked = False
                                     End If
-                                    txtHPIRP12.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD12.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP12.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD12.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP12.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD12.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP12.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD12.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP12.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD12.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP12.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD12.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "13" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -261,12 +261,12 @@ Public Class documentEMKL_edit
                                     Else
                                         chbName13.Checked = False
                                     End If
-                                    txtHPIRP13.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD13.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP13.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD13.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP13.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD13.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP13.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD13.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP13.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD13.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP13.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD13.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "14" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -274,12 +274,12 @@ Public Class documentEMKL_edit
                                     Else
                                         chbName14.Checked = False
                                     End If
-                                    txtHPIRP14.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD14.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP14.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD14.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP14.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD14.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP14.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD14.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP14.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD14.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP14.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD14.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "15" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -287,12 +287,12 @@ Public Class documentEMKL_edit
                                     Else
                                         chbName15.Checked = False
                                     End If
-                                    txtHPIRP15.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD15.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP15.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD15.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP15.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD15.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP15.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD15.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP15.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD15.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP15.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD15.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "16" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -300,12 +300,12 @@ Public Class documentEMKL_edit
                                     Else
                                         chbName16.Checked = False
                                     End If
-                                    txtHPIRP16.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD16.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP16.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD16.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP16.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD16.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP16.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD16.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP16.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD16.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP16.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD16.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "17" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -313,12 +313,12 @@ Public Class documentEMKL_edit
                                     Else
                                         chbName17.Checked = False
                                     End If
-                                    txtHPIRP17.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD17.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP17.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD17.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP17.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD17.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP17.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD17.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP17.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD17.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP17.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD17.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "18" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -326,12 +326,12 @@ Public Class documentEMKL_edit
                                     Else
                                         chbName18.Checked = False
                                     End If
-                                    txtHPIRP18.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD18.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP18.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD18.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP18.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD18.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP18.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD18.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP18.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD18.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP18.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD18.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "19" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -340,12 +340,12 @@ Public Class documentEMKL_edit
                                         chbName19.Checked = False
                                     End If
                                     txtDescription19.Text = rows(4).ToString
-                                    txtHPIRP19.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD19.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP19.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD19.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP19.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD19.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP19.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD19.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP19.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD19.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP19.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD19.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "20" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -353,12 +353,12 @@ Public Class documentEMKL_edit
                                     Else
                                         chbName20.Checked = False
                                     End If
-                                    txtHPIRP20.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD20.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP20.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD20.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP20.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD20.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP20.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD20.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP20.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD20.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP20.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD20.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "21" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -367,12 +367,12 @@ Public Class documentEMKL_edit
                                         chbName21.Checked = False
                                     End If
                                     txtDescription21.Text = rows(4).ToString
-                                    txtHPIRP21.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD21.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP21.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD21.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP21.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD21.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP21.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD21.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP21.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD21.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP21.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD21.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "22" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -380,12 +380,12 @@ Public Class documentEMKL_edit
                                     Else
                                         chbName22.Checked = False
                                     End If
-                                    txtHPIRP22.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD22.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP22.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD22.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP22.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD22.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP22.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD22.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP22.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD22.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP22.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD22.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "23" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -393,12 +393,12 @@ Public Class documentEMKL_edit
                                     Else
                                         chbName23.Checked = False
                                     End If
-                                    txtHPIRP23.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD23.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP23.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD23.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP23.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD23.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP23.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD23.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP23.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD23.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP23.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD23.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "23" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -406,12 +406,12 @@ Public Class documentEMKL_edit
                                     Else
                                         chbName23.Checked = False
                                     End If
-                                    txtHPIRP23.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD23.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP23.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD23.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP23.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD23.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP23.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD23.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP23.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD23.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP23.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD23.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "24" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -419,12 +419,12 @@ Public Class documentEMKL_edit
                                     Else
                                         chbName24.Checked = False
                                     End If
-                                    txtHPIRP24.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD24.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP24.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD24.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP24.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD24.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP24.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD24.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP24.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD24.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP24.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD24.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "25" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -433,12 +433,12 @@ Public Class documentEMKL_edit
                                         chbName25.Checked = False
                                     End If
                                     ddlBillType25.SelectedValue = rows(5).ToString
-                                    txtHPIRP25.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD25.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP25.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD25.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP25.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD25.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP25.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD25.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP25.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD25.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP25.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD25.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "26" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -447,12 +447,12 @@ Public Class documentEMKL_edit
                                         chbName26.Checked = False
                                     End If
                                     ddlBillType26.SelectedValue = rows(5).ToString
-                                    txtHPIRP26.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD26.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP26.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD26.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP26.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD26.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP26.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD26.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP26.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD26.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP26.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD26.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "27" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -461,12 +461,12 @@ Public Class documentEMKL_edit
                                         chbName27.Checked = False
                                     End If
                                     ddlBillType27.SelectedValue = rows(5).ToString
-                                    txtHPIRP27.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD27.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP27.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD27.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP27.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD27.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP27.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD27.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP27.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD27.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP27.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD27.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "28" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -475,12 +475,12 @@ Public Class documentEMKL_edit
                                         chbName28.Checked = False
                                     End If
                                     ddlBillType28.SelectedValue = rows(5).ToString
-                                    txtHPIRP28.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD28.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP28.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD28.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP28.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD28.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP28.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD28.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP28.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD28.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP28.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD28.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "29" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -489,12 +489,12 @@ Public Class documentEMKL_edit
                                         chbName29.Checked = False
                                     End If
                                     ddlBillType29.SelectedValue = rows(5).ToString
-                                    txtHPIRP29.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD29.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP29.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD29.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP29.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD29.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP29.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD29.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP29.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD29.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP29.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD29.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "30" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -503,12 +503,12 @@ Public Class documentEMKL_edit
                                         chbName30.Checked = False
                                     End If
                                     ddlBillType30.SelectedValue = rows(5).ToString
-                                    txtHPIRP30.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD30.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP30.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD30.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP30.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD30.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP30.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD30.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP30.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD30.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP30.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD30.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "31" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -517,12 +517,12 @@ Public Class documentEMKL_edit
                                         chbName31.Checked = False
                                     End If
                                     ddlBillType31.SelectedValue = rows(5).ToString
-                                    txtHPIRP31.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD31.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP31.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD31.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP31.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD31.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP31.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD31.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP31.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD31.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP31.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD31.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "32" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -531,12 +531,12 @@ Public Class documentEMKL_edit
                                         chbName32.Checked = False
                                     End If
                                     ddlBillType32.SelectedValue = rows(5).ToString
-                                    txtHPIRP32.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD32.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP32.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD32.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP32.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD32.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP32.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD32.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP32.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD32.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP32.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD32.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "33" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -545,12 +545,12 @@ Public Class documentEMKL_edit
                                         chbName33.Checked = False
                                     End If
                                     ddlBillType33.SelectedValue = rows(5).ToString
-                                    txtHPIRP33.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD33.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP33.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD33.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP33.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD33.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP33.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD33.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP33.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD33.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP33.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD33.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                                 If rows(0).ToString = "34" Then
                                     If Not String.IsNullOrWhiteSpace(rows(3).ToString) Then
@@ -559,16 +559,33 @@ Public Class documentEMKL_edit
                                         chbName34.Checked = False
                                     End If
                                     ddlBillType34.SelectedValue = rows(5).ToString
-                                    txtHPIRP34.Text = String.Format("{0, 0:n0}", rows(6).ToString)
-                                    txtHPIUSD34.Text = String.Format("{0, 0:n0}", rows(7).ToString)
-                                    txtInvoiceRP34.Text = String.Format("{0, 0:n0}", rows(8).ToString)
-                                    txtInvoiceUSD34.Text = String.Format("{0, 0:n0}", rows(9).ToString)
-                                    lblIncomeRP34.Text = String.Format("{0, 0:n0}", rows(10).ToString)
-                                    lblIncomeUSD34.Text = String.Format("{0, 0:n0}", rows(11).ToString)
+                                    txtHPIRP34.Text = String.Format("{0, 0:n0}", CDec(rows(6).ToString))
+                                    txtHPIUSD34.Text = String.Format("{0, 0:n0}", CDec(rows(7).ToString))
+                                    txtInvoiceRP34.Text = String.Format("{0, 0:n0}", CDec(rows(8).ToString))
+                                    txtInvoiceUSD34.Text = String.Format("{0, 0:n0}", CDec(rows(9).ToString))
+                                    lblIncomeRP34.Text = String.Format("{0, 0:n0}", CDec(rows(10).ToString))
+                                    lblIncomeUSD34.Text = String.Format("{0, 0:n0}", CDec(rows(11).ToString))
                                 End If
                             Next
                         End If
                     End If
+
+                    'invoke js
+                    ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "calcIDRSummary1();calcIDRSummary2();calcIDRSummary3();calcIDRSummary4();calcIDRSummary5();
+                                                        calcIDRSummary6();calcIDRSummary7();calcIDRSummary8();calcIDRSummary9();calcIDRSummary10();
+                                                        calcIDRSummary11();calcIDRSummary12();calcIDRSummary13();calcIDRSummary14();calcIDRSummary15();
+                                                        calcIDRSummary16();calcIDRSummary17();calcIDRSummary18();calcIDRSummary19();calcIDRSummary20();
+                                                        calcIDRSummary21();calcIDRSummary22();calcIDRSummary23();calcIDRSummary24();calcIDRSummary25();
+                                                        calcIDRSummary26();calcIDRSummary27();calcIDRSummary28();calcIDRSummary29();calcIDRSummary30();
+                                                        calcIDRSummary31();calcIDRSummary32();calcIDRSummary33();calcIDRSummary34();
+                                                        calcUSDSummary1();calcUSDSummary2();calcUSDSummary3();calcUSDSummary4();calcUSDSummary5();
+                                                        calcUSDSummary6();calcUSDSummary7();calcUSDSummary8();calcUSDSummary9();calcUSDSummary10();
+                                                        calcUSDSummary11();calcUSDSummary12();calcUSDSummary13();calcUSDSummary14();calcUSDSummary15();
+                                                        calcUSDSummary16();calcUSDSummary17();calcUSDSummary18();calcUSDSummary19();calcUSDSummary20();
+                                                        calcUSDSummary21();calcUSDSummary22();calcUSDSummary23();calcUSDSummary24();calcUSDSummary25();
+                                                        calcUSDSummary26();calcUSDSummary27();calcUSDSummary28();calcUSDSummary29();calcUSDSummary30();
+                                                        calcUSDSummary31();calcUSDSummary32();calcUSDSummary33();calcUSDSummary34();
+                                                        ", True)
 
                     Dim dsDataContainer As New DataSet
                     If cTrOrderEMKL.RetrieveOrderDetail(dsDataContainer, strErrorMessage) Then
@@ -610,11 +627,13 @@ Public Class documentEMKL_edit
                     End If
                     txtLocation.Text = cTrAdminEMKL.DropLocation
                     ddlStaffBeaCukai.SelectedValue = cTrAdminEMKL.FkEmployeeStaffBeaCukai
-                    Session("FileName1") = IIf(cTrAdminEMKL.UploadEIR Is Nothing, "", cTrAdminEMKL.UploadEIR)
+                    'Session("FileName1") = IIf(cTrAdminEMKL.UploadEIR Is Nothing, "", cTrAdminEMKL.UploadEIR)
                     chbIsDASI.Checked = cTrAdminEMKL.isDASI
                     chbIsTaxInvoice.Checked = cTrAdminEMKL.isTaxInvoice
                     chbIsDebitNote.Checked = cTrAdminEMKL.isDebitNotes
                     chbisSP2.Checked = cTrAdminEMKL.isSP2
+                    chbIsDeliveryNote.Checked = cTrAdminEMKL.isDeliveryNotes
+                    chbisDocumentReceipt.Checked = cTrAdminEMKL.isDocumentReceipt
                     chbIsReceipt.Checked = cTrAdminEMKL.isReceipt
 
                     ' Setting NavigateUrl 
@@ -1307,31 +1326,31 @@ Public Class documentEMKL_edit
             Else
 
                 'get file
-                Dim sFileDir As String = Server.MapPath(Request.ApplicationPath + "/dist/uploadfile/")
+                'Dim sFileDir As String = Server.MapPath(Request.ApplicationPath + "/dist/uploadfile/")
 
-                'Check if the physical directory exists; if not, create it
-                If Not Directory.Exists(sFileDir) Then
-                    Directory.CreateDirectory(sFileDir)
-                End If
-                Dim allowdFile As String() = {".PDF"}
+                ''Check if the physical directory exists; if not, create it
+                'If Not Directory.Exists(sFileDir) Then
+                '    Directory.CreateDirectory(sFileDir)
+                'End If
+                'Dim allowdFile As String() = {".PDF"}
 
-                'Here we are allowing only excel file so verifying selected file pdf or not
-                Dim FileExt As String
-                Dim isValidFile As Boolean = False
+                ''Here we are allowing only excel file so verifying selected file pdf or not
+                'Dim FileExt As String
+                'Dim isValidFile As Boolean = False
 
                 'check that the file has been selected and it's a valid file
-                If (Not FileUploadEIR.PostedFile Is Nothing) And (FileUploadEIR.PostedFile.ContentLength > 0) Then
-                    FileExt = System.IO.Path.GetExtension(FileUploadEIR.PostedFile.FileName).ToUpper
-                    'Check whether selected file is valid extension or not
-                    isValidFile = allowdFile.Contains(FileExt)
-                    If Not isValidFile Then
-                        strErrorMessage += "File Must Be PDF.<br />"
-                    Else
-                        sFileUploadEIR = Path.GetFileName(FileUploadEIR.PostedFile.FileName)
-                        FileUploadEIR.PostedFile.SaveAs(sFileDir + sFileUploadEIR)
-                    End If
-                End If
-                isValidFile = False
+                'If (Not FileUploadEIR.PostedFile Is Nothing) And (FileUploadEIR.PostedFile.ContentLength > 0) Then
+                '    FileExt = System.IO.Path.GetExtension(FileUploadEIR.PostedFile.FileName).ToUpper
+                '    'Check whether selected file is valid extension or not
+                '    isValidFile = allowdFile.Contains(FileExt)
+                '    If Not isValidFile Then
+                '        strErrorMessage += "File Must Be PDF.<br />"
+                '    Else
+                '        sFileUploadEIR = Path.GetFileName(FileUploadEIR.PostedFile.FileName)
+                '        FileUploadEIR.PostedFile.SaveAs(sFileDir + sFileUploadEIR)
+                '    End If
+                'End If
+                'isValidFile = False
 
                 Dim cTrAdminEMKL As New TrAdminEMKL
                 Dim id As String = HttpContext.Current.Server.UrlDecode(HttpContext.Current.Request.QueryString("id"))
@@ -1344,11 +1363,12 @@ Public Class documentEMKL_edit
                 cTrAdminEMKL.DateDOReport = txtDateReportDO.Text
                 cTrAdminEMKL.DropLocation = txtLocation.Text
                 cTrAdminEMKL.FkEmployeeStaffBeaCukai = ddlStaffBeaCukai.SelectedValue
-                If Not String.IsNullOrWhiteSpace(sFileUploadEIR) Then
-                    cTrAdminEMKL.UploadEIR = sFileUploadEIR
-                Else
-                    cTrAdminEMKL.UploadEIR = Session("FileName1").ToString()
-                End If
+                'If Not String.IsNullOrWhiteSpace(sFileUploadEIR) Then
+                '    cTrAdminEMKL.UploadEIR = sFileUploadEIR
+                'Else
+                '    cTrAdminEMKL.UploadEIR = Session("FileName1").ToString()
+                'End If
+                cTrAdminEMKL.UploadEIR = ""
                 cTrAdminEMKL.isDeliveryNotes = chbIsDeliveryNote.Checked
                 cTrAdminEMKL.isDASI = chbIsDASI.Checked
                 cTrAdminEMKL.isTaxInvoice = chbIsTaxInvoice.Checked

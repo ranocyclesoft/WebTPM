@@ -83,6 +83,7 @@ Public Class orderemkl_edit
                     Session("FileName4") = IIf(cOrderEMKL.FileCOO Is Nothing, "", cOrderEMKL.FileCOO)
                     Session("FileName5") = IIf(cOrderEMKL.FileDO Is Nothing, "", cOrderEMKL.FileDO)
                     Session("FileName6") = IIf(cOrderEMKL.FileTILA Is Nothing, "", cOrderEMKL.FileTILA)
+                    Session("FileName7") = IIf(cOrderEMKL.FileEIR Is Nothing, "", cOrderEMKL.FileEIR)
                     txtVABilling.Text = cOrderEMKL.VABilling
                     txtVADO.Text = cOrderEMKL.VADO
                     txtVABilling.Text = cOrderEMKL.VABilling
@@ -120,6 +121,11 @@ Public Class orderemkl_edit
                     If Not String.IsNullOrWhiteSpace(cOrderEMKL.FileTILA) Then
                         lnkViewFileTILA.Visible = True
                         Me.lnkViewFileTILA.NavigateUrl = "~/FileViewer.aspx?FileName=" & cOrderEMKL.FileTILA
+                    End If
+                    ' Setting NavigateUrl 
+                    If Not String.IsNullOrWhiteSpace(cOrderEMKL.FileTILA) Then
+                        lnkViewFileTILA.Visible = True
+                        Me.lnkViewFileTILA.NavigateUrl = "~/FileViewer.aspx?FileName=" & cOrderEMKL.FileEIR
                     End If
 
                     'buat kondisi terbit surat jalan
@@ -388,6 +394,7 @@ Public Class orderemkl_edit
             Dim sFileNameDO As String = ""
             Dim sFileNameCOO As String = ""
             Dim sFileNameTILA As String = ""
+            Dim sFileNameEIR As String = ""
             If String.IsNullOrEmpty(txtOrderDate.Text) Then
                 strErrorMessage += "Order Date Must Be Filled In.<br />"
             End If
@@ -504,6 +511,18 @@ Public Class orderemkl_edit
                 End If
             End If
 
+            If (Not FileUploadEIR.PostedFile Is Nothing) And (FileUploadEIR.PostedFile.ContentLength > 0) Then
+                FileExt = System.IO.Path.GetExtension(FileUploadEIR.PostedFile.FileName).ToUpper
+                'Check whether selected file is valid extension or not
+                isValidFile = allowdFile.Contains(FileExt)
+                If Not isValidFile Then
+                    strErrorMessage += "File Must Be PDF.<br />"
+                Else
+                    sFileNameEIR = Path.GetFileName(FileUploadEIR.PostedFile.FileName)
+                    FileUploadEIR.PostedFile.SaveAs(sFileDir + sFileNameEIR)
+                End If
+            End If
+
             If Not String.IsNullOrEmpty(strErrorMessage) Then
                 pnlWarning.Visible = True
                 lblWarning.Text = strErrorMessage
@@ -572,6 +591,11 @@ Public Class orderemkl_edit
                     cOrderEMKL.FileTILA = sFileNameTILA
                 Else
                     cOrderEMKL.FileTILA = Session("FileName6").ToString()
+                End If
+                If Not String.IsNullOrWhiteSpace(sFileNameEIR) Then
+                    cOrderEMKL.FileEIR = sFileNameEIR
+                Else
+                    cOrderEMKL.FileEIR = Session("FileName7").ToString()
                 End If
                 cOrderEMKL.VABilling = Trim(txtVABilling.Text)
 

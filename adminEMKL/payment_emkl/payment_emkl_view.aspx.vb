@@ -1,0 +1,29 @@
+Imports clsTPM
+Imports System.Globalization
+Public Class payment_emkl_view
+ Inherits System.Web.UI.Page
+ Protected Sub Page_Load(sender As Object,e As EventArgs) Handles Me.Load
+  EnsureAccess("isView_GroupAccess")
+  If Not IsPostBack Then txtDateFrom.Text=Date.Now.AddMonths(-3).ToString("yyyy-MM-dd") : txtDateTo.Text=Date.Now.ToString("yyyy-MM-dd") : btnNew.Visible=HasAccess("isAdd_GroupAccess") : BindData()
+ End Sub
+ Protected Sub btnSearch_Click(sender As Object,e As EventArgs) Handles btnSearch.Click
+  BindData()
+ End Sub
+ Private Sub BindData()
+  Dim a,b As DateTime
+  If Not DateTime.TryParseExact(txtDateFrom.Text,"yyyy-MM-dd",CultureInfo.InvariantCulture,DateTimeStyles.None,a) OrElse Not DateTime.TryParseExact(txtDateTo.Text,"yyyy-MM-dd",CultureInfo.InvariantCulture,DateTimeStyles.None,b) Then ShowMessage("Invalid date range.") : Return
+  Dim service As New TrPaymentEMKL With {.StartDate=a,.FinishDate=b,.Search=txtSearch.Text.Trim()},data As New DataSet,message As String=Nothing
+  If service.RetrieveAll(data,message) Then rptData.DataSource=data.Tables(0) : rptData.DataBind() Else ShowMessage(message)
+ End Sub
+ Private Sub ShowMessage(v As String)
+  pnlMessage.Visible=True : lblMessage.Text=Server.HtmlEncode(v)
+ End Sub
+ Private Sub EnsureAccess(c As String)
+  If Not HasAccess(c) Then Response.Redirect("~/access_denied")
+ End Sub
+ Private Function HasAccess(c As String) As Boolean
+  If Convert.ToBoolean(Session("isSysAdmin")) Then Return True
+  Dim menu=TryCast(Session("Menu"),DataSet) : If menu Is Nothing OrElse menu.Tables.Count=0 Then Return False
+  Dim rows=menu.Tables(0).Select("Link_Menu = 'payment_emkl_view'") : Return rows.Length>0 AndAlso Convert.ToBoolean(rows(0)(c))
+ End Function
+End Class
