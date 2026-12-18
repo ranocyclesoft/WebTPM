@@ -59,13 +59,13 @@ Partial Public Class payment_emkl_new
     Protected WithEvents ddlPaymentMethod As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''txtBankName control.
+    '''ddlBank control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtBankName As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents ddlBank As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''rptInvoices control.

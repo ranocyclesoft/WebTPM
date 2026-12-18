@@ -4,14 +4,14 @@ Public Class payment_emkl_view
  Inherits System.Web.UI.Page
  Protected Sub Page_Load(sender As Object,e As EventArgs) Handles Me.Load
   EnsureAccess("isView_GroupAccess")
-  If Not IsPostBack Then txtDateFrom.Text=Date.Now.AddMonths(-3).ToString("yyyy-MM-dd") : txtDateTo.Text=Date.Now.ToString("yyyy-MM-dd") : btnNew.Visible=HasAccess("isAdd_GroupAccess") : BindData()
+  If Not IsPostBack Then txtDateFrom.Text=Date.Now.AddMonths(-3).ToString("dd MMM yyyy",CultureInfo.InvariantCulture) : txtDateTo.Text=Date.Now.ToString("dd MMM yyyy",CultureInfo.InvariantCulture) : btnNew.Visible=HasAccess("isAdd_GroupAccess") : BindData()
  End Sub
  Protected Sub btnSearch_Click(sender As Object,e As EventArgs) Handles btnSearch.Click
   BindData()
  End Sub
  Private Sub BindData()
   Dim a,b As DateTime
-  If Not DateTime.TryParseExact(txtDateFrom.Text,"yyyy-MM-dd",CultureInfo.InvariantCulture,DateTimeStyles.None,a) OrElse Not DateTime.TryParseExact(txtDateTo.Text,"yyyy-MM-dd",CultureInfo.InvariantCulture,DateTimeStyles.None,b) Then ShowMessage("Invalid date range.") : Return
+  If Not DateTime.TryParseExact(txtDateFrom.Text,"dd MMM yyyy",CultureInfo.InvariantCulture,DateTimeStyles.None,a) OrElse Not DateTime.TryParseExact(txtDateTo.Text,"dd MMM yyyy",CultureInfo.InvariantCulture,DateTimeStyles.None,b) Then ShowMessage("Invalid date range.") : Return
   Dim service As New TrPaymentEMKL With {.StartDate=a,.FinishDate=b,.Search=txtSearch.Text.Trim()},data As New DataSet,message As String=Nothing
   If service.RetrieveAll(data,message) Then rptData.DataSource=data.Tables(0) : rptData.DataBind() Else ShowMessage(message)
  End Sub

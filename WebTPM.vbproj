@@ -138,6 +138,7 @@
     <Content Include="adminEMKL\payment_emkl\payment_emkl_new.aspx" />
     <Content Include="adminEMKL\payment_emkl\payment_emkl_report.aspx" />
     <Content Include="adminEMKL\payment_emkl\payment_emkl_view.aspx" />
+    <Content Include="adminEMKL\receipt_emkl\receipt_emkl_edit.aspx" />
     <Content Include="adminEMKL\receipt_emkl\receipt_emkl_new.aspx" />
     <Content Include="adminEMKL\receipt_emkl\receipt_emkl_view.aspx" />
     <Content Include="admintrucking\cashadvance\cashadvance_edit.aspx" />
@@ -2314,6 +2315,13 @@
     </Compile>
     <Compile Include="adminEMKL\payment_emkl\payment_emkl_view.aspx.vb">
       <DependentUpon>payment_emkl_view.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="adminEMKL\receipt_emkl\receipt_emkl_edit.aspx.designer.vb">
+      <DependentUpon>receipt_emkl_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="adminEMKL\receipt_emkl\receipt_emkl_edit.aspx.vb">
+      <DependentUpon>receipt_emkl_edit.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="adminEMKL\receipt_emkl\receipt_emkl_new.aspx.designer.vb">

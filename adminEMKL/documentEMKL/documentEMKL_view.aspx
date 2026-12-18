@@ -2,8 +2,8 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <!-- Page specific script -->
-    <script>    
-        $(function () {
+    <script>
+        window.addEventListener("load", function () {
             $('#datePickerDateFrom').datetimepicker({
                 format: 'DD MMM yyyy',
                 icons: { time: 'far fa-clock' },
@@ -17,48 +17,75 @@
                 defaultDate: new Date()
             });
 
-            $("#datatable").DataTable({ 
+            var table = $("#datatable");
+            if (!table.length || $.fn.DataTable.isDataTable(table[0])) {
+                return;
+            }
+
+            table.DataTable({
+                "paging": true,
+                "pageLength": 10,
+                "lengthMenu": [[10, 25, 50, 100, -1], [10, 25, 50, 100, "All"]],
                 "lengthChange": true,
+                "searching": true,
+                "ordering": true,
+                "info": true,
                 "autoWidth": false,
+                "dom": "<'row mb-2'<'col-sm-12 col-md-6'B><'col-sm-12 col-md-6'f>>" +
+                    "<'row'<'col-sm-12'tr>>" +
+                    "<'row mt-2'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
                 "buttons": [
                     {
-                        extend: 'copy',
-                        text: 'copy',
+                        extend: 'copyHtml5',
+                        text: '<i class="fas fa-copy"></i> Copy',
+                        className: 'btn btn-secondary btn-sm',
+                        title: 'Rincian Dokumen EMKL',
                         exportOptions: {
                             modifier: {
                                 page: 'all',
+                                search: 'applied'
                             },
-                            columns: [0, 1, 2, 3, 4, 5]
+                            columns: ':not(:last-child)'
                         }
                     },
                     {
-                        extend: 'excel',
-                        text: 'excel',
-                        exportOptions: {
-                            modifier: {
-                                page: 'all'
-                            },
-                            columns: [0, 1, 2, 3, 4, 5]
-                        }
-                    },
-                    {
-                        extend: 'pdf',
-                        text: 'pdf',
+                        extend: 'excelHtml5',
+                        text: '<i class="fas fa-file-excel"></i> Excel',
+                        className: 'btn btn-success btn-sm',
+                        title: 'Rincian Dokumen EMKL',
+                        filename: 'Rincian_Dokumen_EMKL',
                         exportOptions: {
                             modifier: {
                                 page: 'all',
+                                search: 'applied'
                             },
-                            columns: [0, 1, 2, 3, 4, 5]
+                            columns: ':not(:last-child)'
+                        }
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        text: '<i class="fas fa-file-pdf"></i> PDF',
+                        className: 'btn btn-danger btn-sm',
+                        title: 'Rincian Dokumen EMKL',
+                        filename: 'Rincian_Dokumen_EMKL',
+                        orientation: 'landscape',
+                        pageSize: 'A4',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all',
+                                search: 'applied'
+                            },
+                            columns: ':not(:last-child)'
                         }
                     }
                 ]
-            }).buttons().container().appendTo('#datatable_wrapper .col-md-6:eq(0)');
+            });
         });
     </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Content Wrapper. Contains page content -->
-    <div class="content-wrapper">
+    <div class="content-wrapper emkl-page">
         <!-- Content Header (Page header) -->
         <div class="content-header">
             <div class="container-fluid">
@@ -75,14 +102,14 @@
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-12">
-                        <div class="card table-responsive">
+                        <div class="card">
                             <div class="card-header">
-                                <div class="row">
+                                <div class="row emkl-filter-row">
                                     <div class="col-md-2">
                                         <div class="form-group">
                                             <label for="txtDateFrom">Date From</label>
                                             <div class="input-group date" id="datePickerDateFrom" data-target-input="nearest">
-                                                <asp:TextBox runat="server" ID="txtDateFrom" CssClass="form-control" data-target="#datePicker"></asp:TextBox>
+                                                <asp:TextBox runat="server" ID="txtDateFrom" CssClass="form-control datetimepicker-input" data-target="#datePickerDateFrom"></asp:TextBox>
                                                 <div class="input-group-append" data-target="#datePickerDateFrom" data-toggle="datetimepicker">
                                                     <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                                 </div>
@@ -93,14 +120,14 @@
                                         <div class="form-group">
                                             <label for="txtDateTo">Date To</label>
                                             <div class="input-group date" id="datePickerDateTo" data-target-input="nearest">
-                                                <asp:TextBox runat="server" ID="txtDateTo" CssClass="form-control" data-target="#datePicker"></asp:TextBox>
+                                                <asp:TextBox runat="server" ID="txtDateTo" CssClass="form-control datetimepicker-input" data-target="#datePickerDateTo"></asp:TextBox>
                                                 <div class="input-group-append" data-target="#datePickerDateTo" data-toggle="datetimepicker">
                                                     <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-1" style="margin-top: 32px">
+                                    <div class="col-md-2 emkl-filter-action">
                                         <div class="form-group">
                                             <asp:Button runat="server" ID="btnSearch" Text="Search" CssClass="btn btn-primary" OnClick="btnSearch_Click" />
                                         </div>

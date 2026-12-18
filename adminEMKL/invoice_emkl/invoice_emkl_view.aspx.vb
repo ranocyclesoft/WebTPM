@@ -9,9 +9,24 @@ Public Class invoice_emkl_view
     Protected Sub Page_Load(sender As Object, e As EventArgs) Handles Me.Load
         EnsureViewAccess()
         If Not IsPostBack Then
-            txtDateFrom.Text = IIf(String.IsNullOrWhiteSpace(Session("FromDate")), Now.AddDays(-7).ToString("dd MMM yyyy"), Session("FromDate")) 'Date.Now.AddMonths(-3).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
-            txtDateTo.Text = IIf(String.IsNullOrWhiteSpace(Session("ToDate")), Now.ToString("dd MMM yyyy"), Session("ToDate")) 'Date.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
+            txtDateFrom.Text = Date.Now.AddMonths(-3).ToString("dd MMM yyyy", CultureInfo.InvariantCulture)
+            txtDateTo.Text = Date.Now.ToString("dd MMM yyyy", CultureInfo.InvariantCulture)
+            BindStatuses()
             BindData()
+        End If
+    End Sub
+
+    Private Sub BindStatuses()
+        Dim service As New TrInvoiceEMKL
+        Dim data As New DataSet
+        If service.RetrieveStatuses(data, errorMessage) Then
+            ddlStatus.DataSource = data.Tables(0)
+            ddlStatus.DataValueField = "Status"
+            ddlStatus.DataTextField = "Status"
+            ddlStatus.DataBind()
+            ddlStatus.Items.Insert(0, New ListItem("-- All Status --", String.Empty))
+        Else
+            ShowMessage(errorMessage)
         End If
     End Sub
 
@@ -25,8 +40,8 @@ Public Class invoice_emkl_view
 
     Private Sub BindData()
         pnlMessage.Visible = False
-        Dim startDate As Date
-        Dim finishDate As Date
+        Dim startDate As DateTime
+        Dim finishDate As DateTime
         If Not DateTime.TryParseExact(txtDateFrom.Text, "dd MMM yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, startDate) OrElse
            Not DateTime.TryParseExact(txtDateTo.Text, "dd MMM yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, finishDate) Then
             ShowMessage("Tanggal awal dan akhir wajib diisi dengan format yang valid.")
@@ -36,12 +51,7 @@ Public Class invoice_emkl_view
             ShowMessage("Tanggal awal tidak boleh melebihi tanggal akhir.")
             Return
         End If
-        Dim service As New TrInvoiceEMKL With {
-            .StartDate = startDate, 
-            .FinishDate = finishDate, 
-            .Search = txtSearch.Text.Trim(), 
-            .Status = txtStatus.Text.Trim()
-        }
+        Dim service As New TrInvoiceEMKL With {.StartDate = startDate, .FinishDate = finishDate, .Search = txtSearch.Text.Trim(), .Status = ddlStatus.SelectedValue}
         Dim data As New DataSet
         If service.RetrieveAll(data, errorMessage) Then
             rptData.DataSource = data.Tables(0)
@@ -53,8 +63,6 @@ Public Class invoice_emkl_view
 
     Protected Sub btnSearch_Click(sender As Object, e As EventArgs) Handles btnSearch.Click
         BindData()
-        Session("FromDate") = txtDateFrom.Text
-        Session("ToDate") = txtDateTo.Text
     End Sub
 
     Protected Sub rptData_ItemCommand(source As Object, e As RepeaterCommandEventArgs) Handles rptData.ItemCommand

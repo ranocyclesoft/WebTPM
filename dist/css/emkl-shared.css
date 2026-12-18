@@ -1,0 +1,130 @@
+/* Shared presentation for EMKL list/report pages. Keep all rules scoped. */
+.emkl-page .content-header {
+    padding: 15px .5rem;
+}
+
+.emkl-page .content-header h1 {
+    font-size: 1.8rem;
+    font-weight: 500;
+}
+
+.emkl-page .card {
+    border: 0;
+    border-radius: .35rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .12), 0 1px 2px rgba(0, 0, 0, .08);
+}
+
+.emkl-page .card-header {
+    background: #fff;
+    border-bottom: 1px solid #e9ecef;
+    padding: 1rem 1.25rem;
+}
+
+.emkl-page .card-header label {
+    color: #495057;
+    font-size: .875rem;
+    font-weight: 600;
+    margin-bottom: .4rem;
+}
+
+.emkl-page .emkl-filter-row > [class*="col-"] {
+    margin-bottom: .75rem;
+}
+
+.emkl-page .emkl-filter-action {
+    display: flex;
+    align-items: flex-end;
+}
+
+.emkl-page .form-control,
+.emkl-page .input-group-text,
+.emkl-page .btn {
+    min-height: 38px;
+}
+
+.emkl-page input[type="date"] {
+    color: #495057;
+}
+
+.emkl-page .bootstrap-datetimepicker-widget {
+    border: 0;
+    border-radius: .35rem;
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .18);
+    padding: .5rem;
+}
+
+.emkl-page .bootstrap-datetimepicker-widget table th,
+.emkl-page .bootstrap-datetimepicker-widget table td {
+    height: 34px;
+    line-height: 34px;
+    width: 34px;
+}
+
+.emkl-page .bootstrap-datetimepicker-widget table td.active,
+.emkl-page .bootstrap-datetimepicker-widget table td.active:hover {
+    background-color: #007bff;
+    border-radius: .25rem;
+}
+
+.emkl-page div.dataTables_wrapper div.dataTables_filter {
+    text-align: right;
+}
+
+.emkl-page div.dataTables_wrapper div.dataTables_filter input {
+    min-width: 220px;
+}
+
+.emkl-page .dt-buttons .btn {
+    margin-right: .25rem;
+}
+
+.emkl-page table.dataTable {
+    border-collapse: collapse !important;
+    margin-top: .5rem !important;
+    margin-bottom: .75rem !important;
+    width: 100% !important;
+}
+
+.emkl-page table.dataTable thead th {
+    background: #f4f6f9;
+    border-bottom: 2px solid #dee2e6;
+    color: #343a40;
+    font-size: .875rem;
+    font-weight: 600;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.emkl-page table.dataTable tbody td {
+    font-size: .875rem;
+    padding: .7rem .75rem;
+    vertical-align: middle;
+}
+
+.emkl-page .page-item.active .page-link {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+@media (max-width: 767.98px) {
+    .emkl-page .emkl-filter-action {
+        margin-top: 0;
+    }
+
+    .emkl-page .emkl-filter-action .btn {
+        width: 100%;
+    }
+
+    .emkl-page div.dataTables_wrapper div.dataTables_filter,
+    .emkl-page div.dataTables_wrapper div.dataTables_info,
+    .emkl-page div.dataTables_wrapper div.dataTables_paginate {
+        margin-top: .75rem;
+        text-align: left;
+    }
+
+    .emkl-page div.dataTables_wrapper div.dataTables_filter input {
+        margin-left: 0;
+        min-width: 0;
+        width: 100%;
+    }
+}
