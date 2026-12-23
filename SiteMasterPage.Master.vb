@@ -55,7 +55,7 @@ Public Class SiteMasterPage
                 If grants.Count = 0 Then Return
             End If
             Dim menu As New DataTable()
-            Const sql As String = "SELECT Pk_Menu, Code_Menu, ParentCode_Menu, Name_Menu, Title_Menu, Link_Menu, Level_Menu, HasView_Menu FROM dbo.Sys_Menu WHERE Level_Menu IN (1,2) ORDER BY Pk_Menu"
+            Const sql As String = "SELECT Pk_Menu, Code_Menu, ParentCode_Menu, Name_Menu, Title_Menu, Link_Menu, Level_Menu, HasView_Menu, [icon] FROM dbo.Sys_Menu WHERE Level_Menu IN (1,2) ORDER BY Pk_Menu"
             Using db As New SqlConnection(OverrideVariable._TPMConnectionString), cmd As New SqlCommand(sql, db)
                 db.Open()
                 Using reader = cmd.ExecuteReader()
@@ -86,17 +86,35 @@ Public Class SiteMasterPage
         Return allowed
     End Function
 
+    Private Shared Function HeaderIcon(row As DataRow) As String
+        Dim value = Convert.ToString(row("icon")).Trim().ToLowerInvariant()
+        Dim match = System.Text.RegularExpressions.Regex.Match(value, "\A(?:(fas|far|fab|fa)\s+)?(?:fa-)?([a-z0-9]+(?:-[a-z0-9]+)*)\z")
+        If Not match.Success Then Return String.Empty
+        Dim style = match.Groups(1).Value
+        If style = "" OrElse style = "fa" Then style = "fas"
+        Return style & " fa-" & match.Groups(2).Value
+    End Function
+
     Private Shared Function RenderSidebar(menu As DataTable, grants As HashSet(Of Integer), urlFor As Func(Of String, String)) As String
         Dim html As New System.Text.StringBuilder()
         Dim rows = menu.AsEnumerable().OrderBy(Function(r) CInt(r("Pk_Menu"))).ToList()
         Dim visible = Function(r As DataRow) CDbl(r("HasView_Menu")) = 1 AndAlso (grants Is Nothing OrElse grants.Contains(CInt(r("Pk_Menu"))))
         Dim children = rows.Where(Function(r) CDbl(r("Level_Menu")) = 2 AndAlso visible(r)).ToLookup(Function(r) CStr(r("ParentCode_Menu")).Trim(), StringComparer.OrdinalIgnoreCase)
-        For Each group In rows.Where(Function(r) CDbl(r("Level_Menu")) = 1).GroupBy(Function(r) CStr(r("Code_Menu")).Trim(), StringComparer.OrdinalIgnoreCase)
-            If group.Key.Length = 0 OrElse group.Count() <> 1 Then Continue For
-            Dim header = group.First()
+        Dim headers = rows.Where(Function(r) CDbl(r("Level_Menu")) = 1).GroupBy(Function(r) CStr(r("Code_Menu")).Trim(), StringComparer.OrdinalIgnoreCase).Where(Function(g) g.Key.Length > 0 AndAlso g.Count() = 1).Select(Function(g) g.First()).ToList()
+        ' Reserve configured icons before assigning defaults in Pk_Menu order.
+        Dim configured = headers.ToDictionary(Function(r) r, Function(r) HeaderIcon(r))
+        Dim reserved As New HashSet(Of String)(configured.Values)
+        Dim used As New HashSet(Of String)()
+        Dim defaults As String() = {"folder", "home", "chart-bar", "users", "cogs", "truck", "warehouse", "tools", "clipboard-list", "calendar-alt", "database", "file-alt", "shield-alt", "boxes", "tasks", "wrench", "table", "building", "sitemap", "archive", "book", "bell", "flag", "map", "clock", "tag", "star", "key", "print", "list", "cube", "globe"}
+        Dim available As New Queue(Of String)(defaults.Select(Function(name) "fas fa-" & name).Where(Function(css) Not reserved.Contains(css)))
+        For Each header In headers
+            Dim iconClass = configured(header)
+            If iconClass.Length = 0 OrElse Not used.Add(iconClass) Then
+                iconClass = If(available.Count > 0, available.Dequeue(), "fas fa-folder")
+            End If
             If Not visible(header) Then Continue For
             Dim items As New System.Text.StringBuilder()
-            For Each child In children(group.Key)
+            For Each child In children(CStr(header("Code_Menu")).Trim())
                 Dim href = urlFor(CStr(child("Link_Menu")))
                 If String.IsNullOrEmpty(href) Then
                     items.Append("<li class=""nav-item""><span class=""nav-link disabled"" aria-disabled=""true""><i class=""far fa-circle nav-icon""></i> <p>").Append(MenuLabel(child)).Append("</p></span></li>")
@@ -105,13 +123,13 @@ Public Class SiteMasterPage
                 items.Append("<li class=""nav-item""><a class=""nav-link"" href=""").Append(HttpUtility.HtmlAttributeEncode(href)).Append("""><i class=""far fa-circle nav-icon""></i> <p>").Append(MenuLabel(child)).Append("</p></a></li>")
             Next
             If items.Length > 0 Then
-                html.Append("<li class=""nav-item""><a href=""#"" class=""nav-link menu-header""><i class=""nav-icon fas fa-folder""></i> <p>").Append(MenuLabel(header)).Append("<i class=""right fas fa-angle-left""></i></p></a><ul class=""nav nav-treeview"">").Append(items).Append("</ul></li>")
+                html.Append("<li class=""nav-item""><a href=""#"" class=""nav-link menu-header""><i class=""nav-icon ").Append(HttpUtility.HtmlAttributeEncode(iconClass)).Append("""></i> <p>").Append(MenuLabel(header)).Append("<i class=""right fas fa-angle-left""></i></p></a><ul class=""nav nav-treeview"">").Append(items).Append("</ul></li>")
             Else
                 Dim href = urlFor(CStr(header("Link_Menu")))
                 If String.IsNullOrEmpty(href) Then
                     html.Append("<li class=""nav-header"">").Append(MenuLabel(header)).Append("</li>")
                 Else
-                    html.Append("<li class=""nav-item""><a class=""nav-link"" href=""").Append(HttpUtility.HtmlAttributeEncode(href)).Append("""><i class=""nav-icon fas fa-folder""></i> <p>").Append(MenuLabel(header)).Append("</p></a></li>")
+                    html.Append("<li class=""nav-item""><a class=""nav-link"" href=""").Append(HttpUtility.HtmlAttributeEncode(href)).Append("""><i class=""nav-icon ").Append(HttpUtility.HtmlAttributeEncode(iconClass)).Append("""></i> <p>").Append(MenuLabel(header)).Append("</p></a></li>")
                 End If
             End If
         Next
@@ -129,7 +147,7 @@ Public Class SiteMasterPage
     Private Shared Function IndexPages(applicationRoot As String) As Dictionary(Of String, String)
         Dim paths As New Dictionary(Of String, String)(StringComparer.OrdinalIgnoreCase)
         Dim root = applicationRoot.TrimEnd(IO.Path.DirectorySeparatorChar) & IO.Path.DirectorySeparatorChar
-        For Each area In {"", "adminEMKL", "admintrucking", "dispatcher", "home", "import", "mechanic", "parameter", "security", "vehiclechecker", "warehouse"}
+        For Each area In {"", "accounting", "adminEMKL", "admintrucking", "dispatcher", "home", "import", "mechanic", "parameter", "security", "vehiclechecker", "warehouse"}
             Dim folder = IO.Path.Combine(root, area)
             If Not IO.Directory.Exists(folder) Then Continue For
             For Each file In IO.Directory.GetFiles(folder, "*.aspx", If(area = "", IO.SearchOption.TopDirectoryOnly, IO.SearchOption.AllDirectories))

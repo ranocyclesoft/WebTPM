@@ -131,6 +131,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="access_denied.aspx" />
+    <Content Include="accounting\journal\posting_view.aspx" />
     <Content Include="adminEMKL\documentEMKL\documentEMKL_edit.aspx" />
     <Content Include="adminEMKL\documentEMKL\documentEMKL_view.aspx" />
     <Content Include="adminEMKL\invoice_emkl\invoice_emkl_print.aspx" />
@@ -2267,6 +2268,13 @@
     <Compile Include="access_denied.aspx.vb">
       <DependentUpon>access_denied.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="accounting\journal\posting_view.aspx.designer.vb">
+      <DependentUpon>posting_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="accounting\journal\posting_view.aspx.vb">
+      <DependentUpon>posting_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="adminEMKL\documentEMKL\documentEMKL_edit.aspx.designer.vb">
       <DependentUpon>documentEMKL_edit.aspx</DependentUpon>
