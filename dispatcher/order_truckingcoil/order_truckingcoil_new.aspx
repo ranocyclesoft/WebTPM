@@ -51,7 +51,7 @@
             document.getElementById("<%=pnlInternal.ClientID%>").style.display = "none";
             document.getElementById("<%=pnlExternal.ClientID%>").style.display = "inline";
             var ddlTypeCoil = document.getElementById('<%= ddlTypeCoil.ClientID %>');
-            var ddlImportOrderNo = document.getElementById('<%= ddlImportOrderNo.ClientID %>'); 
+            var ddlImportOrderNo = document.getElementById('<%= ddlImportOrderNo.ClientID %>');
             if (external) {
                 internal.classList.remove('active');
                 showInternal.classList.remove('active');
@@ -75,11 +75,11 @@
             ddlImportOrderNo.disabled = false;
             if (internal) {
                 internal.classList.add('active')
-                showInternal.classList.add('active'); 
-                external.classList.remove('active'); 
+                showInternal.classList.add('active');
+                external.classList.remove('active');
             }
             document.getElementById('pnlWarningDetail1').style.display = 'none';
-            document.getElementById('lblWarningDetail1').innerHTML = ''; 
+            document.getElementById('lblWarningDetail1').innerHTML = '';
         }
 
         function serviceEMKLType() {
@@ -116,7 +116,7 @@
             if (selectedValue === "Trucking") {
                 // Remove the readOnly restriction 
                 txtOrderNo.disabled = true;
-                txtAJU.disabled = false; 
+                txtAJU.disabled = false;
                 $('#<%= ddlTypeCoil.ClientID %>').val('0').change();
                 ddlTypeCoil.disabled = true
                 txtHeavy.value = "";
@@ -130,11 +130,11 @@
                 document.getElementById("pnlAJU").style.display = "block";
                 document.getElementById("pnlEMKLType").style.display = "block";
                 document.getElementById("pnlOrderNo").style.display = "block";
-                 
+
                 document.getElementById('myTab').style.display = 'block';
             } else {
                 txtOrderNo.disabled = false;
-                txtAJU.disabled = true; 
+                txtAJU.disabled = true;
                 txtAJU.value = "";
                 bindGarasiCOIL();
                 ddlGarasi.disabled = true;
@@ -251,9 +251,9 @@
                 <div class="row mb-2">
                     <div class="col-sm-6">
                         <h1 class="m-0">Order Trucking & Coil</h1>
-                    </div> 
-                </div> 
-            </div> 
+                    </div>
+                </div>
+            </div>
         </div>
         <!-- /.content-header -->
         <!-- Main content -->
@@ -408,7 +408,8 @@
                                 <div class="form-group">
                                     <label for="ddlNgepokType">Ngepok Type</label>
                                     <asp:DropDownList runat="server" ID="ddlNgepokType" CssClass="form-control select2" Style="width: 100%;">
-                                        <asp:ListItem Selected="True" Value="Kosongan">Kosongan</asp:ListItem>
+                                        <asp:ListItem Selected="True" Value="">Please Select</asp:ListItem>
+                                        <asp:ListItem Value="Kosongan">Kosongan</asp:ListItem>
                                         <asp:ListItem Value="Isi">Isi</asp:ListItem>
                                     </asp:DropDownList>
                                 </div>
@@ -519,7 +520,7 @@
                             </div>
                         </div>
                         <div class="row">
-                             <div class="col-md-6">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="ddlExim">Exim <span class="text-danger">*</span></label>
                                     <asp:DropDownList runat="server" ID="ddlExim" CssClass="form-control select2" Style="width: 100%;">

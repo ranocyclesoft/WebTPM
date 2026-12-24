@@ -63,7 +63,7 @@ Public Class sparepartrequest_edit
                     End If
 
                     Dim cMsVehicle As New MsVehicle
-                    cMsVehicle.Pk = CInt(ddlVehicleChecker.SelectedValue)
+                    cMsVehicle.Pk = CInt(cSparepartRequest.FkVehicle)
                     If cMsVehicle.RetrieveVehicle(strErrorMessage) Then
                         ddlGarasi.SelectedValue = cMsVehicle.Garage
                     Else
@@ -342,8 +342,40 @@ Public Class sparepartrequest_edit
 
             Dim dtDetail As New DataTable
             dtDetail = ViewState("Detail_Edit.dtDetail")
-            If dtDetail.Rows.Count <= 1 Then
+            If dtDetail Is Nothing OrElse dtDetail.Rows.Count = 0 Then
                 strErrorMessage += "Item Detail Must be Filled In.<br />"
+            ElseIf String.IsNullOrEmpty(strErrorMessage) Then
+                Dim totals As New System.Collections.Generic.Dictionary(Of Long, Long)
+                For Each row As DataRow In dtDetail.Rows
+                    If String.IsNullOrWhiteSpace(row("Fk_Item").ToString()) AndAlso
+                       String.IsNullOrWhiteSpace(row("Qty").ToString()) Then Continue For
+
+                    Dim itemId As Long
+                    Dim qty As Integer
+                    If Not Long.TryParse(row("Fk_Item").ToString(), itemId) OrElse itemId <= 0 OrElse
+                       Not Integer.TryParse(row("Qty").ToString(), qty) OrElse qty <= 0 Then
+                        strErrorMessage = "Item atau Qty detail tidak valid."
+                        Exit For
+                    End If
+                    If Not totals.ContainsKey(itemId) Then totals.Add(itemId, 0L)
+                    totals(itemId) += qty
+                Next
+
+                If String.IsNullOrEmpty(strErrorMessage) Then
+                    If totals.Count = 0 Then strErrorMessage = "Item Detail Must be Filled In.<br />"
+                    For Each entry In totals
+                        Dim stock As New TrStockSparepart
+                        stock.FkItem = entry.Key
+                        Dim stockError As String = ""
+                        If stock.CheckStockSparepart(stockError) = 0 Then
+                            strErrorMessage = "Tidak dapat memeriksa stok item."
+                            Exit For
+                        ElseIf Convert.ToDecimal(stock.Result) < entry.Value Then
+                            strErrorMessage = "Qty out off stock"
+                            Exit For
+                        End If
+                    Next
+                End If
             End If
 
             If Not String.IsNullOrEmpty(strErrorMessage) Then
@@ -448,6 +480,16 @@ Public Class sparepartrequest_edit
             End If
             If String.IsNullOrWhiteSpace(txtQty.Text) Then
                 strErrorMessage += "Qty Must Be Filled In.<br />"
+            End If
+            If String.IsNullOrEmpty(strErrorMessage) Then
+                Dim stock As New TrStockSparepart
+                stock.FkItem = CLng(ddlItem.SelectedValue)
+                Dim stockError As String = ""
+                If stock.CheckStockSparepart(stockError) = 0 Then
+                    strErrorMessage = "Tidak dapat memeriksa stok item."
+                ElseIf Convert.ToDecimal(stock.Result) <= 0D Then
+                    strErrorMessage = "Qty out off stock"
+                End If
             End If
             If Not String.IsNullOrEmpty(strErrorMessage) Then
                 Dim stript = $"showMsgWarning('{strErrorMessage}');"

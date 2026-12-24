@@ -398,6 +398,9 @@ Public Class order_truckingcoil_edit
             If String.IsNullOrEmpty(txtExecuteDate.Text) Then
                 strErrorMessage += "Execute Date Must Be Filled In.<br />"
             End If
+            If ddlNgepokType.SelectedValue = "" Then
+                strErrorMessage += "No Ngepok Type Selected.<br />"
+            End If
             If ddlDriver.SelectedValue = "0" Then
                 strErrorMessage += "No Driver Selected.<br />"
             End If

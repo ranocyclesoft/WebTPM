@@ -14,7 +14,7 @@
                 //minDate: new Date(),
                 ignoreReadonly: true,
                 format: 'DD MMM yyyy'
-            }); 
+            });
 
             $('.select2').select2();
         })
@@ -38,7 +38,7 @@
 
             // Restore cursor position
             textbox.setSelectionRange(start, end);
-        } 
+        }
 
         function ActiveTabExternal() {
             const internal = document.getElementById("internal-tab");
@@ -48,7 +48,7 @@
             document.getElementById("<%=pnlInternal.ClientID%>").style.display = "none";
             document.getElementById("<%=pnlExternal.ClientID%>").style.display = "inline";
             var ddlTypeCoil = document.getElementById('<%= ddlTypeCoil.ClientID %>');
-            var ddlImportOrderNo = document.getElementById('<%= ddlImportOrderNo.ClientID %>'); 
+            var ddlImportOrderNo = document.getElementById('<%= ddlImportOrderNo.ClientID %>');
             if (external) {
                 internal.classList.remove('active');
                 showInternal.classList.remove('active');
@@ -72,11 +72,11 @@
             ddlImportOrderNo.disabled = false;
             if (internal) {
                 internal.classList.add('active')
-                showInternal.classList.add('active'); 
-                external.classList.remove('active'); 
+                showInternal.classList.add('active');
+                external.classList.remove('active');
             }
             document.getElementById('pnlWarningDetail1').style.display = 'none';
-            document.getElementById('lblWarningDetail1').innerHTML = ''; 
+            document.getElementById('lblWarningDetail1').innerHTML = '';
         }
 
         function serviceEMKLType() {
@@ -109,7 +109,7 @@
             document.getElementById('myTab').style.display = 'block';
         }
 
-        function serviceOrderTypeCoil() { 
+        function serviceOrderTypeCoil() {
             document.getElementById("pnlCoil").style.display = "block";
             document.getElementById("pnlCoil2").style.display = "block";
             document.getElementById("pnlCoil3").style.display = "block";
@@ -120,7 +120,7 @@
             document.getElementById('myTab').style.display = 'none';
         }
 
-        function serviceOrderType() { 
+        function serviceOrderType() {
             // Fetch the DOM elements using ASP.NET generated ClientIDs
             var ddlServiceOrderType = document.getElementById('<%= ddlServiceOrderType.ClientID %>');
             var ddlTypeCoil = document.getElementById('<%= ddlTypeCoil.ClientID %>');
@@ -135,7 +135,7 @@
             if (selectedValue === "Trucking") {
                 // Remove the readOnly restriction 
                 txtOrderNo.disabled = true;
-                txtAJU.disabled = false; 
+                txtAJU.disabled = false;
                 $('#<%= ddlTypeCoil.ClientID %>').val('0').change();
                 ddlTypeCoil.disabled = true
                 txtHeavy.value = "";
@@ -153,10 +153,10 @@
                 document.getElementById('myTab').style.display = 'block';
             } else {
                 txtOrderNo.disabled = false;
-                txtAJU.disabled = true; 
+                txtAJU.disabled = true;
                 txtAJU.value = "";
                 bindGarasiCOIL();
-                ddlGarasi.disabled = true; 
+                ddlGarasi.disabled = true;
                 document.getElementById("pnlCoil").style.display = "block";
                 document.getElementById("pnlCoil2").style.display = "block";
                 document.getElementById("pnlCoil3").style.display = "block";
@@ -270,9 +270,9 @@
                 <div class="row mb-2">
                     <div class="col-sm-6">
                         <h1 class="m-0">Order Trucking & Coil</h1>
-                    </div> 
-                </div> 
-            </div> 
+                    </div>
+                </div>
+            </div>
         </div>
         <!-- /.content-header -->
         <!-- Main content -->
@@ -312,7 +312,7 @@
                                     </div>
                                 </div>
                             </div>
-                        </div> 
+                        </div>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
@@ -427,7 +427,8 @@
                                 <div class="form-group">
                                     <label for="ddlNgepokType">Ngepok Type</label>
                                     <asp:DropDownList runat="server" ID="ddlNgepokType" CssClass="form-control select2" Style="width: 100%;">
-                                        <asp:ListItem Selected="True" Value="Kosongan">Kosongan</asp:ListItem>
+                                        <asp:ListItem Selected="True" Value="">Please Select</asp:ListItem>
+                                        <asp:ListItem Value="Kosongan">Kosongan</asp:ListItem>
                                         <asp:ListItem Value="Isi">Isi</asp:ListItem>
                                     </asp:DropDownList>
                                 </div>
@@ -538,7 +539,7 @@
                             </div>
                         </div>
                         <div class="row">
-                             <div class="col-md-6">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="ddlExim">Exim <span class="text-danger">*</span></label>
                                     <asp:DropDownList runat="server" ID="ddlExim" CssClass="form-control select2" Style="width: 100%;">
@@ -588,7 +589,7 @@
                                                                         <thead>
                                                                             <tr>
                                                                                 <th>No</th>
-                                                                                <th>Container No.</th> 
+                                                                                <th>Container No.</th>
                                                                                 <th>Size</th>
                                                                             </tr>
                                                                         </thead>
@@ -662,7 +663,7 @@
                                                                         <label for="ddlSize">&nbsp</label>
                                                                         <asp:DropDownList ID="ddlSize" runat="server" CssClass="form-control select2">
                                                                             <asp:ListItem Selected="True" Value="20">20</asp:ListItem>
-                                                                            <asp:ListItem Value="40">40</asp:ListItem> 
+                                                                            <asp:ListItem Value="40">40</asp:ListItem>
                                                                         </asp:DropDownList>
                                                                     </div>
 

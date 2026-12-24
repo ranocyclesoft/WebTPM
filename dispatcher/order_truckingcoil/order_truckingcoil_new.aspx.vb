@@ -337,6 +337,9 @@ Public Class order_truckingcoil_new
             If ddlEMKLType.SelectedValue = "External" Then
                 ddlImportOrderNo.SelectedValue = "0"
             End If
+            If ddlNgepokType.SelectedValue = "" Then
+                strErrorMessage += "No Ngepok Type Selected.<br />"
+            End If
             If ddlDriver.SelectedValue = "0" Then
                 strErrorMessage += "No Driver Selected.<br />"
             End If

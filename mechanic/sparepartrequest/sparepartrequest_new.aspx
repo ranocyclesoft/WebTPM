@@ -22,39 +22,21 @@
             $('.select2').select2();
         }
 
-        function retrieveChecker() { 
-            var ddlVehicleChecker = document.getElementById('<%= ddlVehicleChecker.ClientID %>'); 
-            var ddlGarasi = document.getElementById('<%= ddlGarasi.ClientID %>');
-            if (ddlVehicleChecker.value !== '0') {
-                $("#chbChecker").prop("checked", true); 
-                ddlVehicleChecker.disabled = false;
-                ddlGarasi.disabled = true;
-            } else {
-                $("#chbChecker").prop("checked", false); 
-                ddlVehicleChecker.disabled = true;
-                ddlGarasi.disabled = false;
-            }
+        function retrieveChecker() {
+            var checker = document.getElementById('<%= ddlVehicleChecker.ClientID %>');
+            $("#chbChecker").prop("checked", !!checker.value && checker.value !== '0');
+            isChecker();
         }
 
-        function isChecker() { 
-            var ddlVehicleChecker = document.getElementById('<%= ddlVehicleChecker.ClientID %>');
-            var ddlVehicle = document.getElementById('<%= ddlVehicle.ClientID %>');
-            var ddlGarasi = document.getElementById('<%= ddlGarasi.ClientID %>');
-            var chk = $("#chbChecker");
-            var IsChecked = chk[0].checked; 
-            if (IsChecked) {
-                ddlVehicleChecker.disabled = false;
-                ddlVehicle.disabled = true;
-                ddlGarasi.disabled = true;
-                $("#chbChecker").prop("checked", true);
+        function isChecker() {
+            var checked = $("#chbChecker").prop("checked");
+            var manual = $('#<%= ddlGarasi.ClientID %>, #<%= ddlVehicle.ClientID %>');
+            var checker = $('#<%= ddlVehicleChecker.ClientID %>');
+            if (checked) {
+                manual.val('0').trigger('change.select2');
             }
-            else {
-                 
-                ddlVehicleChecker.disabled = true;
-                ddlVehicle.disabled = false;
-                ddlGarasi.disabled = false;
-                $("#chbChecker").prop("checked", false);
-            }
+            manual.prop('disabled', checked);
+            checker.prop('disabled', !checked);
         }
     </script>
 </asp:Content>
@@ -119,8 +101,8 @@
                                         <div class="form-group">
                                             <label for="chbChecker">is Checker </label>
                                             <br />
-                                            <div class="icheck-primary d-inline" onclick="isChecker()">
-                                                <input type="checkbox" id="chbChecker" name="chkOverTime">
+                                            <div class="icheck-primary d-inline">
+                                                <input type="checkbox" id="chbChecker" name="chkOverTime" onchange="isChecker(); if (!this.checked) $('#<%= ddlVehicleChecker.ClientID %>').val('0').trigger('change.select2');">
                                                 <label for="chbChecker">
                                                 </label>
                                             </div>
