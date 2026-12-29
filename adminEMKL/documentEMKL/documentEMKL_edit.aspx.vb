@@ -1,5 +1,7 @@
 ﻿Imports clsTPM
 Imports System.IO
+Imports System.Globalization
+Imports System.Web.UI.HtmlControls
 Public Class documentEMKL_edit
     Inherits System.Web.UI.Page
     Dim strErrorMessage As String
@@ -48,6 +50,13 @@ Public Class documentEMKL_edit
                 Dim cTrOrderEMKL As New TrOrderEMKL
                 Dim id As String = HttpContext.Current.Server.UrlDecode(HttpContext.Current.Request.QueryString("id"))
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
+
+                If IsInvoiceGenerated(CLng(idDecrypted)) Then
+                    Session("WarningInfo") = "Document tidak dapat diubah karena invoice sudah diterbitkan."
+                    Response.Redirect("documentEMKL_view.aspx", False)
+                    Context.ApplicationInstance.CompleteRequest()
+                    Return
+                End If
 
                 cTrOrderEMKL.Pk = CInt(idDecrypted)
                 If cTrOrderEMKL.RetrieveOrderEMKL(strErrorMessage) Then
@@ -643,6 +652,13 @@ Public Class documentEMKL_edit
                     End If
                 End If
 
+                'Load persisted fees by FeeName, because only checked fee rows
+                'are stored and database row order is not the UI row number.
+                Dim dsFees As New DataSet
+                If cTrAdminEMKL.RetrieveEMKLFees(dsFees, strErrorMessage) AndAlso dsFees.Tables.Count > 0 Then
+                    LoadFeeValues(dsFees.Tables(0))
+                End If
+
                 Dim cAuditTrail As New SysAuditTrail
                 cAuditTrail.PICBy = Session("Username")
                 cAuditTrail.PICDate = Date.Now
@@ -658,6 +674,90 @@ Public Class documentEMKL_edit
             lblAlert.Text = ex.Message
         End Try
     End Sub
+    Private Function IsInvoiceGenerated(ByVal orderId As Long) As Boolean
+        Dim invoiceService As New TrInvoiceEMKL With {.FkOrderEMKL = orderId}
+        Dim hasInvoice As Boolean
+        If Not invoiceService.HasGeneratedInvoice(hasInvoice, strErrorMessage) Then
+            Throw New Exception("Gagal memeriksa status invoice: " & strErrorMessage)
+        End If
+        Return hasInvoice
+    End Function
+
+    Private Sub LoadFeeValues(ByVal fees As DataTable)
+        For index As Integer = 1 To 34
+            Dim checkBox = TryCast(FindControlRecursive(Me, "chbName" & index), HtmlInputCheckBox)
+            If checkBox IsNot Nothing Then checkBox.Checked = False
+            SetFeeText(index, "txtHPIRP", DBNull.Value)
+            SetFeeText(index, "txtHPIUSD", DBNull.Value)
+            SetFeeText(index, "txtInvoiceRP", DBNull.Value)
+            SetFeeText(index, "txtInvoiceUSD", DBNull.Value)
+            SetFeeLabel(index, "lblIncomeRP", DBNull.Value)
+            SetFeeLabel(index, "lblIncomeUSD", DBNull.Value)
+        Next
+
+        Dim customIndex As Integer = 25
+        For Each fee As DataRow In fees.Rows
+            Dim feeName As String = Convert.ToString(fee("FeeName")).Trim()
+            Dim index As Integer = FindStandardFeeIndex(feeName)
+            If index = 0 Then
+                If customIndex > 34 Then Exit For
+                index = customIndex
+                customIndex += 1
+                Dim customName = TryCast(FindControlRecursive(Me, "txtName" & index), TextBox)
+                If customName IsNot Nothing Then customName.Text = feeName
+                Dim billType = TryCast(FindControlRecursive(Me, "ddlBillType" & index), DropDownList)
+                If billType IsNot Nothing AndAlso billType.Items.FindByValue(Convert.ToString(fee("Bill_Type"))) IsNot Nothing Then
+                    billType.SelectedValue = Convert.ToString(fee("Bill_Type"))
+                End If
+            End If
+
+            Dim checkBox = TryCast(FindControlRecursive(Me, "chbName" & index), HtmlInputCheckBox)
+            If checkBox IsNot Nothing Then checkBox.Checked = True
+            SetFeeText(index, "txtHPIRP", fee("HPI_IDRPrice"))
+            SetFeeText(index, "txtHPIUSD", fee("HPI_USDPrice"))
+            SetFeeText(index, "txtInvoiceRP", fee("Invoice_IDRPrice"))
+            SetFeeText(index, "txtInvoiceUSD", fee("Invoice_USDPrice"))
+            SetFeeLabel(index, "lblIncomeRP", fee("Income_IDRPrice"))
+            SetFeeLabel(index, "lblIncomeUSD", fee("Income_USDPrice"))
+            Dim description = TryCast(FindControlRecursive(Me, "txtDescription" & index), TextBox)
+            If description IsNot Nothing Then description.Text = Convert.ToString(fee("Description"))
+        Next
+    End Sub
+
+    Private Function FindStandardFeeIndex(ByVal feeName As String) As Integer
+        For index As Integer = 1 To 24
+            Dim label = TryCast(FindControlRecursive(Me, "lblName" & index), Label)
+            If label IsNot Nothing AndAlso String.Equals(label.Text.Trim(), feeName, StringComparison.OrdinalIgnoreCase) Then Return index
+        Next
+        Return 0
+    End Function
+
+    Private Shared Function FindControlRecursive(ByVal root As Control, ByVal controlId As String) As Control
+        If root.ID = controlId Then Return root
+        For Each child As Control In root.Controls
+            Dim found = FindControlRecursive(child, controlId)
+            If found IsNot Nothing Then Return found
+        Next
+        Return Nothing
+    End Function
+
+    Private Sub SetFeeText(ByVal index As Integer, ByVal prefix As String, ByVal value As Object)
+        Dim target = TryCast(FindControlRecursive(Me, prefix & index), TextBox)
+        If target IsNot Nothing Then target.Text = FormatFeeAmount(value)
+    End Sub
+
+    Private Sub SetFeeLabel(ByVal index As Integer, ByVal prefix As String, ByVal value As Object)
+        Dim target = TryCast(FindControlRecursive(Me, prefix & index), Label)
+        If target IsNot Nothing Then target.Text = FormatFeeAmount(value)
+    End Sub
+
+    Private Shared Function FormatFeeAmount(ByVal value As Object) As String
+        If value Is Nothing OrElse value Is DBNull.Value Then Return ""
+        Dim amount = Convert.ToDecimal(value)
+        If amount = 0D Then Return ""
+        Return amount.ToString("0.##", CultureInfo.InvariantCulture)
+    End Function
+
     Private Sub LoadEmployee()
         Try
             Dim dsData As New DataSet
@@ -1272,6 +1372,17 @@ Public Class documentEMKL_edit
             row(8) = lblIncomeRP34.Text
             row(9) = lblIncomeUSD34.Text
             dt.Rows.Add(row)
+
+            'The standard fee rows (1-24) do not have a Bill Type dropdown.
+            'Assign their billing category before sending the TVP; otherwise
+            'AdminEMKLFee_Replace filters them out and the save appears to work
+            'while no fee detail is persisted.
+            For Each feeRow As DataRow In dt.Rows
+                If String.IsNullOrWhiteSpace(Convert.ToString(feeRow("BillType"))) AndAlso
+                   Not String.IsNullOrWhiteSpace(Convert.ToString(feeRow("FeeName"))) Then
+                    feeRow("BillType") = GetDefaultBillType(Convert.ToString(feeRow("FeeName")))
+                End If
+            Next
             Return True
         Catch ex As Exception
             strErrorMessage = "Error in GetValueTable :" + ex.Message
@@ -1279,10 +1390,32 @@ Public Class documentEMKL_edit
         End Try
     End Function
 
+    Private Shared Function GetDefaultBillType(ByVal feeName As String) As String
+        Dim normalized As String = feeName.Trim().ToUpperInvariant()
+        If normalized.Contains("DEMUR") OrElse normalized.Contains("REPAIR") Then Return "DN_CASE"
+        If normalized.Contains("TRUCKING") Then Return "TRUCKING"
+
+        Select Case normalized
+            Case "THC, DOC, ADM", "CLEANING", "PENUMPUKAN", "LIFT OFF", "BONGKAR", "BURUH BONGKAR", "MUAT", "GERAKAN", "JAMINAN", "IMBALAN JASA KARANTINA"
+                Return "REIMBURSE"
+            Case Else
+                Return "JASA"
+        End Select
+    End Function
+
     Protected Sub btnSave_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnSave.Click
         Try
             strErrorMessage = ""
             Dim sFileUploadEIR As String = ""
+
+            Dim id As String = HttpContext.Current.Server.UrlDecode(HttpContext.Current.Request.QueryString("id"))
+            idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
+            If IsInvoiceGenerated(CLng(idDecrypted)) Then
+                Session("WarningInfo") = "Document tidak dapat diubah karena invoice sudah diterbitkan."
+                Response.Redirect("documentEMKL_view.aspx", False)
+                Context.ApplicationInstance.CompleteRequest()
+                Return
+            End If
 
             If String.IsNullOrEmpty(txtInvoiceNo.Text) Then
                 strErrorMessage += "Faktur Pajak No. Must Be Filled In.<br />"
@@ -1353,9 +1486,6 @@ Public Class documentEMKL_edit
                 'isValidFile = False
 
                 Dim cTrAdminEMKL As New TrAdminEMKL
-                Dim id As String = HttpContext.Current.Server.UrlDecode(HttpContext.Current.Request.QueryString("id"))
-                idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
-
                 cTrAdminEMKL.Pk = CInt(idDecrypted)
                 cTrAdminEMKL.TaxInoviceNo = txtInvoiceNo.Text
                 cTrAdminEMKL.DateOutFinish = txtDateOutCompleted.Text

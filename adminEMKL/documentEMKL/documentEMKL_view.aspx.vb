@@ -50,6 +50,11 @@ Public Class documentEMKL_view
                 lblsuccess.Text = Session("SuccessInfo").ToString()
                 Session("SuccessInfo") = ""
             End If
+            If Not String.IsNullOrEmpty(Session("WarningInfo")) Then
+                pnlWarning.Visible = True
+                lblWarning.Text = Session("WarningInfo").ToString()
+                Session("WarningInfo") = ""
+            End If
             If Not Page.IsPostBack Then
                 Dim cAuditTrail As New SysAuditTrail
                 cAuditTrail.PICBy = Session("Username")
@@ -98,6 +103,11 @@ Public Class documentEMKL_view
         'object source, RepeaterCommandEventArgs e
         If e.CommandName = "EditOrderEMKL" Then
             Dim commandArgs As String() = e.CommandArgument.ToString().Split(New Char() {","})
+            If IsInvoiceGenerated(CLng(commandArgs(0))) Then
+                pnlWarning.Visible = True
+                lblWarning.Text = "Document tidak dapat diubah karena invoice sudah diterbitkan."
+                Return
+            End If
             Dim ID As String = Secure.Encrypt(commandArgs(0))
             Session("ID") = commandArgs(0)
             'navigate to edit page with secure query string.
@@ -115,8 +125,18 @@ Public Class documentEMKL_view
 
                 If lngID = 0 Then
                     btn.Visible = False
+                Else
+                    btn.Visible = Not IsInvoiceGenerated(lngID)
                 End If
             End If
         End If
     End Sub
+    Private Function IsInvoiceGenerated(ByVal orderId As Long) As Boolean
+        Dim invoiceService As New TrInvoiceEMKL With {.FkOrderEMKL = orderId}
+        Dim hasInvoice As Boolean
+        If Not invoiceService.HasGeneratedInvoice(hasInvoice, strErrorMessage) Then
+            Throw New Exception("Gagal memeriksa status invoice: " & strErrorMessage)
+        End If
+        Return hasInvoice
+    End Function
 End Class
