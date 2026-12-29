@@ -131,6 +131,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="access_denied.aspx" />
+    <Content Include="accounting\COATransaction\COATransaction.aspx" />
     <Content Include="accounting\journal\posting_view.aspx" />
     <Content Include="adminEMKL\documentEMKL\documentEMKL_edit.aspx" />
     <Content Include="adminEMKL\documentEMKL\documentEMKL_view.aspx" />
@@ -2268,6 +2269,13 @@
     <Compile Include="access_denied.aspx.vb">
       <DependentUpon>access_denied.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="accounting\COATransaction\COATransaction.aspx.designer.vb">
+      <DependentUpon>COATransaction.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="accounting\COATransaction\COATransaction.aspx.vb">
+      <DependentUpon>COATransaction.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="accounting\journal\posting_view.aspx.designer.vb">
       <DependentUpon>posting_view.aspx</DependentUpon>
